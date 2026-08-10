@@ -1,5 +1,7 @@
 # Plan: SPEC-001 POHANG 24/7 랜딩 페이지
 
+> **Superseded by SPEC-002** (2026-08-11) — [SPEC-002-marketing-site-pivot/plan.md](../SPEC-002-marketing-site-pivot/plan.md) 참고. 이력 보존 목적으로만 남겨둔다.
+
 ## Task Breakdown
 
 1. **프로젝트 스캐폴딩**

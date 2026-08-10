@@ -4,29 +4,37 @@
 
 | 영역 | 선택 | 근거 |
 |---|---|---|
-| 프레임워크 | Next.js 15 (App Router) + TypeScript | refs 문서의 배포 제안("정적 SPA + 서버리스 폼: Vercel(Next.js)")과 일치. 페이지(SSG/SSR)와 API Route(/api/submit)를 한 프로젝트에서 처리 가능 |
+| 프레임워크 | Next.js 16 (App Router) + TypeScript | 정적 정보 페이지 하나(`/`)만 서빙. Pohang_24_7과의 CTA/QR 연동은 순수 클라이언트 링크로 처리되므로 서버 로직이 필요 없다 |
 | 스타일링 | Tailwind CSS | 빠른 반응형 구현(320/768/1024/1440 breakpoint), SKT 참조 페이지 스타일의 카드/그리드 레이아웃에 적합 |
-| 폼 검증 | Zod + React Hook Form | 클라이언트/서버 공통 스키마 재사용, 이메일/전화/글자수 유효성 규칙을 선언적으로 관리 |
-| 저장소(MVP) | 로컬 JSON 파일 저장소 (`data/submissions.json`) | 클라우드 DB 자격 증명 없음. `lib/store.ts` 인터페이스로 감싸 추후 Firestore/Postgres로 교체 용이하게 구성 |
-| 테스트 | Vitest + Testing Library | 폼 유효성 검증 로직, API 라우트 단위 테스트 |
-| 배포 | Vercel | Next.js 네이티브 지원, 서버리스 API Route 자동 배포 |
+| QR 생성 | `qrcode` | Hero의 QR 코드를 서버 컴포넌트에서 빌드타임/요청타임에 생성, 별도 이미지 자산 불필요 |
+| 테스트 | Vitest | `lib/links.ts`의 URL 빌드 로직 단위 테스트 |
+| 배포 | Vercel | Next.js 네이티브 지원 |
 
 ## 개발 환경 요구사항
 
 - Node.js 20 LTS 이상, npm
-- 환경 변수: `ADMIN_AUTH_TOKEN` (관리자 페이지 인증), `SITE_URL`
-  - (후속) `MAIL_API_KEY`, `STORAGE_BUCKET` — 실 이메일 발송/클라우드 저장 연동 시 추가
+- 환경 변수: `SITE_URL`(이 사이트 자체 OG/canonical용), `NEXT_PUBLIC_PLATFORM_URL`(Pohang_24_7
+  배포 URL — CTA/QR 대상 생성에 사용, 미배포 상태이므로 현재는 플레이스홀더)
 
 ## 아키텍처 개요
 
-- `app/` — App Router 페이지: `/`(랜딩), `/thank-you`, `/admin`
-- `app/api/submit/route.ts` — 등록/제출 API (POST)
-- `app/api/admin/submissions/route.ts` — 제출 목록 조회 API (GET, 토큰 인증)
-- `lib/` — 폼 스키마(zod), 저장소 어댑터, 타입 정의
-- `components/` — Header, Hero, Section, SubmissionForm, FaqAccordion, Footer, AdminTable
-- `data/submissions.json` — MVP 로컬 저장소 (git-ignore 대상, 배포 환경에서는 실 DB로 교체 필요)
+- `app/page.tsx` — 유일한 페이지. 정보 섹션(Hero/참가방법/제출가이드/심사기준/일정/FAQ)만
+  구성하며 별도 API Route가 없다
+- `lib/links.ts` — `buildPlatformUrl(path)`: `NEXT_PUBLIC_PLATFORM_URL` + path를 결합해
+  Pohang_24_7의 실제 라우트로 향하는 절대 URL을 생성
+- `components/` — Header, Hero, Section, FaqAccordion, Footer
+- 로컬 데이터 저장소, 자체 API Route, 관리자 인증 없음 (Pohang_24_7이 전담)
 
-## 향후 교체 지점
+## Pohang_24_7과의 관계
 
-- 저장소: `lib/store.ts`의 `SubmissionStore` 인터페이스만 구현체를 교체하면 Firestore/Postgres/DynamoDB로 전환 가능
-- 이메일: 제출 성공 후 확인 메일 발송 자리(TODO 주석)에 SendGrid/SMTP 연동 추가
+이 프로젝트는 Pohang_24_7의 코드를 참조/의존하지 않는다(별도 배포, 별도 저장소). 유일한
+연결점은 `NEXT_PUBLIC_PLATFORM_URL` 환경 변수를 통한 런타임 아웃바운드 링크뿐이다. 행사
+사실 정보(일정, 심사 기준 가중치)는 Pohang_24_7의 `.moai/project/product.md`,
+`docs/ops-policy.md`를 authoritative source로 삼아 수동으로 동기화한다.
+
+## 이전 아키텍처 (Superseded)
+
+이전에는 자체 등록 폼(zod + React Hook Form) + 로컬 JSON 저장소(`lib/store.ts`) +
+`/api/submit`, `/api/admin/submissions` API Route + `/admin`, `/thank-you` 페이지를 갖춘
+독립형 구조였다. Pohang_24_7과의 기능 중복으로 SPEC-002에서 전부 제거되었다. 자세한 내용은
+[SPEC-001](../specs/SPEC-001-landing-registration/spec.md)(Superseded) 참고.

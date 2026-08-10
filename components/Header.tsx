@@ -1,5 +1,7 @@
+import { buildPlatformUrl } from "@/lib/links";
+
 const navItems = [
-  { href: "#guide", label: "참가 안내" },
+  { href: "#guide", label: "참가 방법" },
   { href: "#submission", label: "제출 가이드" },
   { href: "#criteria", label: "심사 기준" },
   { href: "#schedule", label: "일정" },
@@ -24,10 +26,10 @@ export default function Header() {
           ))}
         </nav>
         <a
-          href="#register"
+          href={buildPlatformUrl("/signup")}
           className="inline-flex h-12 items-center justify-center rounded-full bg-brand px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
         >
-          지금 등록하기
+          지금 참가하기
         </a>
       </div>
     </header>

@@ -1,6 +1,8 @@
 # 배포 가이드 (Vercel)
 
-refs 문서의 배포 제안(정적 SPA + 서버리스 폼: Vercel(Next.js))에 따라 Vercel 배포를 기준으로 작성합니다.
+이 프로젝트는 정보/마케팅 전용 정적 사이트입니다. 실제 회원가입·작품 제출·투표·심사·관리자
+기능은 모두 [Pohang_24_7](https://github.com/manitri1/pohang_24_7) 플랫폼에서 처리하며,
+이 사이트는 해당 플랫폼으로 사용자를 안내(아웃바운드 링크)하는 역할만 합니다.
 
 ## 1. 사전 준비
 
@@ -11,10 +13,8 @@ refs 문서의 배포 제안(정적 SPA + 서버리스 폼: Vercel(Next.js))에 
 
 | 변수 | 필수 | 설명 |
 |---|---|---|
-| `ADMIN_AUTH_TOKEN` | 필수 | `/admin`, `/api/admin/submissions` 인증 토큰. 배포 전 강력한 값으로 교체 |
-| `SITE_URL` | 필수 | 배포된 사이트의 절대 URL (예: `https://pohang247.example`). OG 메타, Hero QR 코드 생성에 사용 |
-| `MAIL_API_KEY` | 후속 | 확인 메일 발송 연동 시 추가 (SendGrid 등) |
-| `STORAGE_BUCKET` | 후속 | 클라우드 저장소 연동 시 추가 |
+| `SITE_URL` | 필수 | 배포된 이 랜딩 사이트 자체의 절대 URL. OG 메타/canonical에 사용 |
+| `NEXT_PUBLIC_PLATFORM_URL` | 필수 | Pohang_24_7 플랫폼의 배포 URL. CTA(`/signup`, `/submit`, `/gallery`)와 Hero QR 코드 대상 생성에 사용. **Pohang_24_7이 아직 미배포이므로 실제 도메인이 확정되면 반드시 갱신해야 함** |
 
 ## 3. 빌드 설정
 
@@ -23,15 +23,15 @@ Vercel의 Next.js 자동 감지 설정을 그대로 사용합니다.
 - Build Command: `next build` (기본값)
 - Output: Next.js 기본 (`.vercel/output`, Vercel이 자동 처리)
 
-## 4. 데이터 저장소 주의사항
+## 4. 배포 순서 권장사항
 
-MVP 저장소(`data/submissions.json`)는 Vercel의 서버리스 환경에서 **요청 간 파일시스템이 유지되지 않습니다.**
-로컬 개발/데모 용도로만 사용하고, 실제 배포 전 `lib/store.ts`의 `SubmissionStore` 구현체를
-Firestore/Postgres 등 영속 저장소로 교체해야 합니다.
+Pohang_24_7이 먼저 배포되어 실제 도메인이 확정된 뒤, 그 값을 `NEXT_PUBLIC_PLATFORM_URL`에
+설정하고 이 랜딩 사이트를 배포/재배포하는 순서를 권장합니다. 순서가 바뀌면 CTA와 QR 코드가
+플레이스홀더 도메인(`https://pohang247.example`)을 가리키게 됩니다.
 
 ## 5. 배포 후 점검
 
-- `/` , `/thank-you`, `/admin` 정상 로딩 확인
-- `/api/submit`에 유효/무효 요청을 보내 200/400 응답 확인
-- `/api/admin/submissions`에 올바른/틀린 토큰으로 401/200 확인
-- QR 코드가 실제 배포 도메인(`SITE_URL`)을 가리키는지 확인
+- `/` 정상 로딩 확인
+- Hero/Header의 CTA와 QR 코드가 모두 `${NEXT_PUBLIC_PLATFORM_URL}/signup`을 가리키는지 확인
+- 참가 방법 섹션의 제출 CTA가 `${NEXT_PUBLIC_PLATFORM_URL}/submit`을 가리키는지 확인
+- `/admin`, `/thank-you`, `POST /api/submit`, `GET /api/admin/submissions`가 모두 404인지 확인 (더 이상 존재하지 않는 라우트)

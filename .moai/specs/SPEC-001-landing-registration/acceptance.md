@@ -1,5 +1,7 @@
 # Acceptance Criteria: SPEC-001
 
+> **Superseded by SPEC-002** (2026-08-11) — [SPEC-002-marketing-site-pivot/acceptance.md](../SPEC-002-marketing-site-pivot/acceptance.md) 참고. 이력 보존 목적으로만 남겨둔다.
+
 ## 기능 승인 기준
 
 - [x] 랜딩 페이지(`/`)에 Hero, 한줄요약, 참가안내, 제출가이드, 심사기준, 일정, FAQ, 등록폼, Footer 섹션이 모두 표시된다

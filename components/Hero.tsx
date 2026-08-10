@@ -1,8 +1,9 @@
 import QRCode from "qrcode";
+import { buildPlatformUrl } from "@/lib/links";
 
 export default async function Hero() {
-  const siteUrl = process.env.SITE_URL ?? "http://localhost:3000";
-  const qrDataUrl = await QRCode.toDataURL(`${siteUrl}/#register`, {
+  const signupUrl = buildPlatformUrl("/signup");
+  const qrDataUrl = await QRCode.toDataURL(signupUrl, {
     margin: 1,
     width: 160,
     color: { dark: "#0B1F3A", light: "#FFFFFF" },
@@ -16,7 +17,7 @@ export default async function Hero() {
       <div className="mx-auto grid max-w-content gap-10 px-4 py-20 sm:px-6 sm:py-28 md:grid-cols-[1fr_auto] md:items-center">
         <div>
           <p className="mb-4 inline-flex items-center rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold">
-            공모전·발표회 · 제출 마감 2026-07-20
+            체류형 관광 콘텐츠 공모전 · 온라인 상시 접수
           </p>
           <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl md:text-6xl">
             POHANG <span className="text-sky-300">24/7</span>
@@ -25,14 +26,14 @@ export default async function Hero() {
             체류형 관광 콘텐츠 공모전 & 발표회
           </p>
           <p className="mt-6 text-base text-white/70 sm:text-lg">
-            2026년 11월 3일 (화) 18:00 — 파랑뜰 2층 드림홀
+            2026년 11월 3일 (화) 18:00~21:00 — 파랑뜰 2층 드림홀
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
-              href="#register"
+              href={signupUrl}
               className="inline-flex h-12 items-center justify-center rounded-full bg-white px-7 text-base font-semibold text-brand-navy transition-transform hover:scale-105"
             >
-              지금 등록하기
+              지금 참가하기
             </a>
             <a
               href="#guide"
@@ -46,12 +47,12 @@ export default async function Hero() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={qrDataUrl}
-            alt="POHANG 24/7 등록 폼으로 이동하는 QR 코드"
+            alt="포항 24.7 플랫폼 회원가입 페이지로 이동하는 QR 코드"
             width={160}
             height={160}
             className="h-40 w-40"
           />
-          <p className="text-sm font-medium">QR 스캔으로 바로 등록</p>
+          <p className="text-sm font-medium">QR 스캔으로 바로 참가하기</p>
         </div>
       </div>
     </section>

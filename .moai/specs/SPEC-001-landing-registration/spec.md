@@ -1,7 +1,7 @@
 # SPEC-001: POHANG 24/7 랜딩 페이지 및 등록/제출 접수
 
 Created: 2026-08-10
-Status: Planned
+Status: Superseded by SPEC-002 (2026-08-11)
 Priority: High
 Assigned: (manual - manager-ddd 역할 대행)
 Related SPECs: -
@@ -9,6 +9,12 @@ Epic: EPIC-POHANG247
 Estimated Effort: 1인 3~4일
 Labels: frontend, backend, landing-page, next.js
 Version: 1.0.0
+
+> **Superseded 안내**: 이 SPEC이 정의한 자체 등록폼/로컬 저장소/`/admin` 구조는
+> 실제 콘테스트 플랫폼인 [Pohang_24_7](https://github.com/manitri1/pohang_24_7)와 기능이
+> 중복되어 제거되었다. 현재 랜딩 페이지의 유효 범위는
+> [SPEC-002-marketing-site-pivot](../SPEC-002-marketing-site-pivot/spec.md)를 참고할 것.
+> 본 문서는 이력 보존 목적으로만 남겨둔다.
 
 ## Description
 

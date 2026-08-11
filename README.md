@@ -49,3 +49,6 @@ Pohang_24_7의 `.moai/project/product.md`, `docs/ops-policy.md`를 기준으로 
 - Analytics(gtag) 이벤트 실제 GA4 속성 연결
 - 반응형/접근성 브라우저 수동 QA
 - Pohang_24_7 배포 후 `NEXT_PUBLIC_PLATFORM_URL`을 실제 도메인으로 교체
+- 제출 담당 이메일 주소 확정 필요 (현재 "추후 공지" 플레이스홀더)
+- 공모전 포스터 초안(제출 마감·형식)과 Pohang_24_7 실제 `/submit` 구현 간 조율 필요
+  ([SPEC-002](.moai/specs/SPEC-002-marketing-site-pivot/spec.md#content-source-of-truth) 참고)

@@ -17,7 +17,7 @@ export default async function Hero() {
       <div className="mx-auto grid max-w-content gap-10 px-4 py-20 sm:px-6 sm:py-28 md:grid-cols-[1fr_auto] md:items-center">
         <div>
           <p className="mb-4 inline-flex items-center rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold">
-            체류형 관광 콘텐츠 공모전 · 온라인 상시 접수
+            체류형 관광 콘텐츠 공모전 · 제출 마감 2026-10-02(금) 17:00
           </p>
           <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl md:text-6xl">
             POHANG <span className="text-sky-300">24/7</span>

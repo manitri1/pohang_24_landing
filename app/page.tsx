@@ -6,10 +6,27 @@ import Footer from "@/components/Footer";
 import { buildPlatformUrl } from "@/lib/links";
 
 const scheduleItems = [
-  { time: "상시", label: "포항 24.7 플랫폼 온라인 접수 (회원가입 후 아이디어·영상 제출)" },
+  { time: "2026-10-02 17:00", label: "제출 마감" },
   { time: "2026-11-03 18:00", label: "오프라인 발표회 시작 — 파랑뜰 2층 드림홀" },
   { time: "2026-11-03 21:00", label: "발표회 종료" },
   { time: "추후 공지", label: "참가자 투표 · 심사위원 평가 마감 및 수상작 발표 (포항 24.7 플랫폼 공지 참고)" },
+];
+
+const submissionInfoItems = [
+  { label: "참여대상", value: "누구나 (개인 또는 팀)" },
+  { label: "제출서류", value: "개인정보 수집·이용 동의서, 콘텐츠 원본파일" },
+  {
+    label: "제출형식",
+    value: "숏폼 영상(60초 이내, MP4·H.264 권장) 또는 이미지(JPG/PNG) 중 1종, 1인(팀)당 1작품",
+  },
+  { label: "파일명 규칙", value: "teamname_title_YYYYMMDD.ext" },
+  { label: "제출 마감", value: "2026-10-02(금) 17:00" },
+];
+
+const themeExamples = [
+  { title: "관광·체험형 코스", desc: "명소 → 체험장 → 맛집 → 야경 포인트 등" },
+  { title: "감성 포토 중심 콘텐츠", desc: "강변·전망·카페 컷 중심의 사진 구성" },
+  { title: "로컬 체험 콘텐츠", desc: "전통시장·상점 체험 및 로컬 푸드 소개" },
 ];
 
 const criteriaItems = [
@@ -32,8 +49,8 @@ export default function LandingPage() {
 
         <div className="border-y border-black/5 bg-brand/5">
           <p className="mx-auto max-w-content px-4 py-3 text-center text-sm font-semibold text-brand-navy sm:px-6">
-            공모전 상시 접수 · 오프라인 발표회 2026-11-03(화) 18:00~21:00 · 파랑뜰 2층 드림홀 ·
-            참가자 투표 50% + 심사위원 평가 50%로 수상작 선정
+            제출 마감 2026-10-02(금) 17:00 · 오프라인 발표회 2026-11-03(화) 18:00~21:00 ·
+            파랑뜰 2층 드림홀 · 참가자 투표 50% + 심사위원 평가 50%로 수상작 선정
           </p>
         </div>
 
@@ -48,8 +65,8 @@ export default function LandingPage() {
               <p className="text-sm font-semibold text-brand">참가 신청</p>
               <h3 className="mt-1 text-xl font-bold">아이디어·영상 제출</h3>
               <p className="mt-2 text-sm text-brand-navy/70">
-                포항 24.7 플랫폼에서 회원가입 후, 아이디어 기획안과 영상(링크 또는 파일)을
-                제출합니다.
+                참여대상은 누구나(개인 또는 팀)입니다. 포항 24.7 플랫폼에서 회원가입 후,
+                아이디어 기획안과 영상(링크 또는 파일)을 제출합니다.
               </p>
               <div className="mt-4 flex flex-wrap gap-3">
                 <a
@@ -65,6 +82,9 @@ export default function LandingPage() {
                   이미 계정이 있다면 바로 제출
                 </a>
               </div>
+              <p className="mt-3 text-xs text-brand-navy/50">
+                또는 이메일로 제출 (주소 추후 공지)
+              </p>
             </div>
             <div className="rounded-2xl bg-black/[0.03] p-6">
               <p className="text-sm font-semibold text-brand">현장 참관</p>
@@ -87,32 +107,49 @@ export default function LandingPage() {
           id="submission"
           eyebrow="제출 가이드"
           title="아이디어는 이렇게 제출해 주세요"
+          description="공모주제: 포항 체류형 관광을 주제로 한 콘텐츠 (당일 또는 1박 2일 체류 코스, 지역 명소·맛집·체험 연계 소개 등)"
           className="bg-black/[0.02]"
         >
-          <div className="grid gap-6 sm:grid-cols-3">
-            <div className="rounded-2xl bg-white p-6 shadow-sm">
-              <h3 className="font-bold">기획안</h3>
-              <p className="mt-2 text-sm text-brand-navy/70">
-                체류형 관광 콘텐츠 아이디어와 설명을 텍스트로 작성합니다.
-              </p>
+          <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
+            <div>
+              <dl className="divide-y divide-black/10 overflow-hidden rounded-2xl border border-black/10 bg-white">
+                {submissionInfoItems.map((item) => (
+                  <div
+                    key={item.label}
+                    className="flex flex-col gap-1 p-5 sm:flex-row sm:items-baseline sm:gap-6"
+                  >
+                    <dt className="w-full shrink-0 text-sm font-bold text-brand sm:w-28">
+                      {item.label}
+                    </dt>
+                    <dd className="text-sm text-brand-navy/80">{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="mt-4 flex flex-wrap items-center gap-4">
+                <a
+                  href={submitUrl}
+                  className="inline-flex h-11 items-center justify-center rounded-full bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-dark"
+                >
+                  포항 24.7 플랫폼에서 제출 →
+                </a>
+                <span className="text-xs text-brand-navy/50">
+                  또는 이메일로 제출 (주소 추후 공지)
+                </span>
+              </div>
             </div>
-            <div className="rounded-2xl bg-white p-6 shadow-sm">
-              <h3 className="font-bold">영상</h3>
-              <p className="mt-2 text-sm text-brand-navy/70">
-                유튜브·비메오 링크 또는 영상 파일을 함께 제출합니다.
+            <div>
+              <h3 className="font-bold">공모주제 예시</h3>
+              <p className="mt-1 text-xs text-brand-navy/50">
+                참고용 예시이며 제출 전 자유롭게 구성해 주세요.
               </p>
-            </div>
-            <div className="rounded-2xl bg-white p-6 shadow-sm">
-              <h3 className="font-bold">제출 방법</h3>
-              <p className="mt-2 text-sm text-brand-navy/70">
-                포항 24.7 플랫폼에 회원가입 후 제출 페이지에서 접수합니다.
-              </p>
-              <a
-                href={submitUrl}
-                className="mt-3 inline-flex text-sm font-semibold text-brand hover:underline"
-              >
-                제출 페이지로 이동 →
-              </a>
+              <div className="mt-4 space-y-3">
+                {themeExamples.map((item) => (
+                  <div key={item.title} className="rounded-xl bg-white p-4 shadow-sm">
+                    <p className="text-sm font-bold">{item.title}</p>
+                    <p className="mt-1 text-sm text-brand-navy/70">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </Section>
